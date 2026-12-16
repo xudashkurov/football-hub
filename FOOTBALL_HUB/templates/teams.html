@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Jamoalar — Football Hub{% endblock %}
+{% block content %}<div class="page-title"><p class="eyebrow">CLUB DIRECTORY</p><h1>Jamoalar</h1><p class="muted">Sevimli klublaringizni tanlang.</p></div>
+<div class="team-grid">{% for t in teams %}<article class="team-card"><span>{{ t.badge }}</span><b>{{ t.name }}</b><small>{{ t.country }}</small>
+<form method="post" action="{{ url_for('favorite', team_id=t.id) }}"><button class="small-btn">{{ "★ Sevimlidan olish" if t.id in favorites else "☆ Sevimliga qo‘shish" }}</button></form></article>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Football Hub — Bosh sahifa{% endblock %}
+{% block content %}
+<section class="hero">
+ <div><p class="eyebrow">BARCHA FUTBOL — BIR JOYDA</p>
+ <h1>Futbol olamining<br><span>markaziga xush kelibsiz.</span></h1>
+ <p class="muted">O‘yinlar, klublar, natijalar va turnir jadvali. Sevimli jamoalaringizni kuzatib boring.</p>
+ <a class="btn" href="{{ url_for('matches') }}">O‘yinlarni ko‘rish →</a></div>
+ <div class="hero-ball">⚽</div>
+</section>
+<section class="section-head"><div><p class="eyebrow">MATCH CENTER</p><h2>O‘yinlar markazi</h2></div><a href="{{ url_for('matches') }}">Barchasi →</a></section>
+<div class="match-grid">
+{% for m in matches %}
+ <article class="match-card"><div class="match-meta">{{ m.competition }} <span class="{{ 'live' if m.status == 'UPCOMING' else 'done' }}">{{ "KUTILMOQDA" if m.status == "UPCOMING" else "YAKUNLANDI" }}</span></div>
+ <div class="teams-line"><div><b>{{ m.home_badge }}</b>{{ m.home }}</div>
+ <strong class="score">{{ (m.home_score|string + " : " + m.away_score|string) if m.status == "FT" else "VS" }}</strong>
+ <div class="right"><b>{{ m.away_badge }}</b>{{ m.away }}</div></div>
+ <div class="match-meta bottom">{{ m.match_date }} · {{ m.match_time }}</div></article>
+{% endfor %}
+</div>
+<section class="section-head"><div><p class="eyebrow">CLUBS</p><h2>Ommabop jamoalar</h2></div><a href="{{ url_for('teams') }}">Barcha jamoalar →</a></section>
+<div class="team-grid">{% for t in teams %}<a class="team-card" href="{{ url_for('teams') }}"><span>{{ t.badge }}</span><b>{{ t.name }}</b><small>{{ t.country }}</small></a>{% endfor %}</div>
+{% if favorites %}<section class="section-head"><div><p class="eyebrow">YOUR PICKS</p><h2>Sevimli jamoalaringiz</h2></div></section>
+<div class="team-grid">{% for t in favorites %}<div class="team-card"><span>{{ t.badge }}</span><b>{{ t.name }}</b><small>{{ t.country }}</small></div>{% endfor %}</div>{% endif %}
+{% endblock %}

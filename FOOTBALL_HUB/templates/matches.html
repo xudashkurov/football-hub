@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}O‘yinlar — Football Hub{% endblock %}
+{% block content %}
+<div class="page-title"><p class="eyebrow">MATCH CENTER</p><h1>Barcha o‘yinlar</h1><p class="muted">Jamoa yoki musobaqa nomi bo‘yicha qidiring.</p></div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Masalan: Real Madrid yoki La Liga"><button class="btn">Qidirish</button></form>
+<div class="match-grid">{% for m in matches %}
+<article class="match-card"><div class="match-meta">{{ m.competition }} <span class="{{ 'live' if m.status == 'UPCOMING' else 'done' }}">{{ "KUTILMOQDA" if m.status == "UPCOMING" else "YAKUNLANDI" }}</span></div>
+<div class="teams-line"><div><b>{{ m.home_badge }}</b>{{ m.home }}</div><strong class="score">{{ (m.home_score|string + " : " + m.away_score|string) if m.status == "FT" else "VS" }}</strong><div class="right"><b>{{ m.away_badge }}</b>{{ m.away }}</div></div>
+<div class="match-meta bottom">{{ m.match_date }} · {{ m.match_time }}</div></article>
+{% else %}<p class="empty">Hech qanday o‘yin topilmadi.</p>{% endfor %}</div>
+{% endblock %}
